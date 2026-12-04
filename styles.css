@@ -5,21 +5,22 @@
   --c-brand:      #116759;  /* CTA fill, key word in H1, small accents */
   --c-ink:        #1D1D1B;  /* headings, second H1 word */
   --c-ink-2:      #141C1E;  /* outlines, wordmark */
-  --c-text:       #4A4F50;  /* body copy (7.6:1 on --c-bg) */
+  --c-text:       #3E4344;  /* body copy (9:1 on --c-bg) */
   --c-bg:         #F3F1EC;  /* page background, warm off-white */
   --c-paper:      #FBFAF7;  /* button "white" fill */
   --c-line:       #D8D4CB;  /* hairlines */
   --cta-label:    var(--c-paper); /* label on green; var(--c-ink) = black, but only 2.5:1 */
 
-  --f-display: "Chonburi", Georgia, "Times New Roman", serif;
-  --f-text:    "Domine", Georgia, "Times New Roman", serif;
+  --f-display: "Rethink Sans", system-ui, -apple-system, "Segoe UI", sans-serif;  /* heading + UI labels */
+  --f-text:    "Spectral", Georgia, "Times New Roman", serif;                      /* body copy */
 
   /* Type scale — ratio 1.25 */
   --fs-xs:  0.875rem;  /* 14 */
   --fs-sm:  1rem;      /* 16 */
   --fs-md:  1.125rem;  /* 18 */
-  --fs-h1:  min(calc((100vw - 2 * var(--margin)) / 4.8), 7.5rem); /* fills the width on phones, 120 on tablet */
-  --fs-h1-desk: clamp(6.5rem, 10.5vw, 9.5rem);                      /* 104 → 152 on desktop */
+  --fs-lg:  1.25rem;   /* 20 */
+  --fs-h1:  min(calc((100vw - 2 * var(--margin)) / 3.6), 8rem);   /* fills the width on phones, 128 on tablet */
+  --fs-h1-desk: clamp(7.5rem, 12.5vw, 11.5rem);                     /* 120 → 184 on desktop */
 
   /* Spacing — 8pt */
   --s-1: 4px;  --s-2: 8px;  --s-3: 16px; --s-4: 24px; --s-5: 32px;
@@ -33,7 +34,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-/* Fonts: Chonburi + Domine, loaded from Google Fonts (fonts.googleapis.com) in <head> */
+/* Fonts: Rethink Sans + Spectral, loaded from Google Fonts (fonts.googleapis.com) in <head> */
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -60,6 +61,7 @@ a { color: inherit; }
   border-bottom: 1px solid var(--c-line);
 }
 .wordmark {
+  font-family: var(--f-display);
   font-weight: 700;
   font-size: var(--fs-xs);
   letter-spacing: .16em;
@@ -86,6 +88,7 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  font-family: var(--f-display);
   font-weight: 700;
   font-size: var(--fs-xs);
   color: var(--c-ink-2);
@@ -118,9 +121,10 @@ a { color: inherit; }
 }
 .hero-trade {
   font-family: var(--f-display);
+  font-weight: 700;
   font-size: var(--fs-h1);
-  line-height: 1;
-  letter-spacing: -0.025em;
+  line-height: .95;
+  letter-spacing: -0.04em;
   color: var(--c-ink);
 }
 .hero-trade .key { color: var(--c-brand); }
@@ -130,9 +134,9 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   gap: var(--s-3);
-  font-family: var(--f-text);
+  font-family: var(--f-display);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.5;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -147,10 +151,11 @@ a { color: inherit; }
 
 .hero-text {
   margin: var(--s-4) 0 0;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-md);
   line-height: 1.6;
 }
-.hero-text strong { color: var(--c-ink); font-weight: 700; }
+.hero-text strong { color: var(--c-ink); font-weight: 600; }
+.hero-text { max-width: 30em; }   /* ~60 characters per line */
 .d-only { display: none; }   /* longer copy only where there is room */
 
 /* Phones: everything above the fold, photos peek at the bottom */
@@ -182,7 +187,7 @@ a { color: inherit; }
   padding: 0 var(--s-4);
   border: 2px solid;
   border-radius: var(--radius);
-  font: 700 var(--fs-xs)/1 var(--f-text);
+  font: 700 var(--fs-xs)/1 var(--f-display);
   letter-spacing: .12em;
   text-transform: uppercase;
   text-decoration: none;
@@ -199,7 +204,7 @@ a { color: inherit; }
   transition: transform .35s var(--ease);
 }
 .btn:hover::before { transform: scaleX(1); }
-.btn .num { font-weight: 400; letter-spacing: .04em; }
+.btn .num { font-weight: 500; letter-spacing: .04em; }
 
 .btn-primary {
   background: var(--c-brand);
@@ -249,7 +254,7 @@ a { color: inherit; }
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) {
   :root { --margin: 32px; }
-  .hero-text { font-size: var(--fs-md); }
+  .hero-text { font-size: var(--fs-lg); }
   .d-only { display: inline; }
   .m-only { display: none; }
   .collage { height: 560px; grid-column: 3 / 6; }
@@ -273,12 +278,12 @@ a { color: inherit; }
     grid-column: 2 / span 6;
     grid-row: 1;
     align-self: center;
-    max-width: 56ch;
+    max-width: none;
     padding-block: var(--s-5);
     position: relative;
     z-index: 1;
   }
-  .hero-trade { font-size: var(--fs-h1-desk); line-height: .98; white-space: nowrap; }
+  .hero-trade { font-size: var(--fs-h1-desk); line-height: .92; white-space: nowrap; }
   .hero-title { gap: var(--s-4); }
   .collage {
     grid-column: 9 / -1;                    /* heading never runs into the photos */
