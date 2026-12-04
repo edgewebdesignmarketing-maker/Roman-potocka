@@ -45,7 +45,6 @@ body {
   font: 400 var(--fs-sm)/1.6 var(--f-text);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  padding-bottom: calc(var(--s-3) * 2 + 48px + env(safe-area-inset-bottom)); /* room for sticky bar */
 }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
@@ -102,7 +101,7 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: var(--margin) repeat(4, minmax(0, 1fr)) var(--margin);
   column-gap: 0;
-  padding-top: var(--s-5);
+  padding-top: var(--s-4);
 }
 .hero-copy {
   grid-column: 2 / 6;
@@ -152,6 +151,16 @@ a { color: inherit; }
   line-height: 1.6;
 }
 .hero-text strong { color: var(--c-ink); font-weight: 700; }
+.d-only { display: none; }   /* longer copy only where there is room */
+
+/* Phones: everything above the fold, photos peek at the bottom */
+@media (max-width: 767px) {
+  .hero-title { gap: var(--s-2); }
+  .hero-text { margin-top: var(--s-3); }
+  .hero-actions { margin-top: var(--s-4); gap: var(--s-2); }
+  .hero-actions .btn { flex: 1 1 auto; padding-inline: var(--s-3); }
+  .collage { margin-top: var(--s-5); }
+}
 
 .hero-actions {
   display: flex;
@@ -237,29 +246,18 @@ a { color: inherit; }
 .ph-top img    { object-position: 45% 30%; }
 .ph-bottom img { object-position: 60% 70%; }
 
-/* ---------- Sticky mobile call bar ---------- */
-.callbar {
-  position: fixed;
-  inset: auto 0 0 0;
-  z-index: 10;
-  padding: var(--s-3) var(--margin) calc(var(--s-3) + env(safe-area-inset-bottom));
-  background: var(--c-bg);
-  border-top: 1px solid var(--c-line);
-}
-.callbar .btn { width: 100%; }
-
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) {
   :root { --margin: 32px; }
   .hero-text { font-size: var(--fs-md); }
+  .d-only { display: inline; }
+  .m-only { display: none; }
   .collage { height: 560px; grid-column: 3 / 6; }
 }
 
 /* ---------- Desktop: 12 cols, max 1248 content, 100svh hero ---------- */
 @media (min-width: 1024px) {
   :root { --header-h: 64px; }
-  body { padding-bottom: 0; }
-  .callbar { display: none; }
 
   .site-header { padding-inline: max(var(--s-5), calc((100% - 1248px) / 2)); }
 
