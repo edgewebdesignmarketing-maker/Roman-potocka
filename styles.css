@@ -142,12 +142,6 @@ a { color: inherit; }
   text-transform: uppercase;
   color: var(--c-ink);
 }
-.hero-location::before {
-  content: "";
-  width: var(--s-6);
-  height: 2px;
-  background: var(--c-brand);
-}
 
 .hero-text {
   margin: var(--s-4) 0 0;
